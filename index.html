@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lead Scoring Tool — Tipsy Trailer Tampa</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#f5e6d3,#fff9f0);color:#2c1810;min-height:100vh}
+    header{background:linear-gradient(135deg,#d4a574,#c4945a);color:white;padding:40px 24px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+    header h1{font-size:28px;font-weight:900;margin-bottom:8px}
+    header p{font-size:15px;opacity:.9;max-width:480px;margin:0 auto}
+    .main{max-width:700px;margin:-24px auto 48px;padding:0 16px}
+    .card{background:white;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.1);padding:32px;margin-bottom:20px}
+    .card h2{font-size:20px;font-weight:700;color:#c4945a;margin-bottom:6px}
+    .card p{font-size:14px;color:#666;margin-bottom:20px;line-height:1.6}
+    .field{margin-bottom:16px}
+    .field label{display:block;font-size:13px;font-weight:500;color:#555;margin-bottom:6px}
+    input[type=text],input[type=number],input[type=date],select{width:100%;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none}
+    input:focus,select:focus{border-color:#c4945a}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn{background:#c4945a;color:white;border:none;width:100%;padding:14px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
+    .btn:hover{background:#d4a574}
+    .result{display:none;margin-top:24px}
+    .score-display{text-align:center;padding:32px;background:linear-gradient(135deg,#c4945a,#d4a574);border-radius:16px;margin-bottom:24px}
+    .score-num{font-size:72px;font-weight:900;color:white;line-height:1}
+    .score-label{font-size:14px;color:rgba(255,255,255,.85);text-transform:uppercase;letter-spacing:1px;margin-top:8px}
+    .score-tag{display:inline-block;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.5);color:white;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-top:12px}
+    .insights{background:#fff8e1;border:1.5px solid #ffc107;border-radius:10px;padding:16px;margin-bottom:16px}
+    .insights h3{font-size:16px;font-weight:700;color:#856404;margin-bottom:8px}
+    .insights ul{margin-left:20px;color:#856404;font-size:14px;line-height:1.8}
+    .pricing{background:#f0f7ea;border-radius:10px;padding:16px;margin-bottom:16px}
+    .pricing h3{font-size:16px;font-weight:700;color:#2d5a1b;margin-bottom:8px}
+    .pricing .price{font-size:32px;font-weight:900;color:#2d5a1b;margin:8px 0}
+    .reset-btn{background:#f0f0f0;color:#666;border:none;padding:8px 16px;border-radius:8px;font-size:13px;cursor:pointer;margin-top:12px}
+    @media(max-width:520px){.grid-2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>🍹 Lead Scoring Tool</h1>
+  <p>Score event inquiries and get pricing recommendations in seconds.</p>
+</header>
+
+<div class="main">
+  <div class="card" id="formCard">
+    <h2>Event Details</h2>
+    <p>Enter the inquiry details below and we'll score the lead quality + recommend pricing.</p>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Event Type</label>
+        <select id="eventType">
+          <option value="">Select type...</option>
+          <option>Wedding</option>
+          <option>Bachelorette Party</option>
+          <option>Corporate Event</option>
+          <option>Birthday Party</option>
+          <option>Anniversary</option>
+          <option>Graduation</option>
+          <option>Other Private Event</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Guest Count</label>
+        <input type="number" id="guests" placeholder="75"/>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Event Date</label>
+        <input type="date" id="eventDate"/>
+      </div>
+      <div class="field">
+        <label>Lead Source</label>
+        <select id="leadSource">
+          <option value="">Select source...</option>
+          <option>Instagram</option>
+          <option>Facebook</option>
+          <option>Google Search</option>
+          <option>Referral</option>
+          <option>Previous Client</option>
+          <option>Wedding Planner</option>
+          <option>Venue</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Venue/Location Type</label>
+        <select id="venue">
+          <option value="">Select...</option>
+          <option>Private Residence</option>
+          <option>Country Club</option>
+          <option>Hotel/Resort</option>
+          <option>Event Hall</option>
+          <option>Outdoor/Beach</option>
+          <option>Warehouse/Loft</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Days Until Event</label>
+        <input type="number" id="daysOut" placeholder="45"/>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Client Budget Mentioned?</label>
+      <select id="budgetMentioned">
+        <option value="">Select...</option>
+        <option>No budget discussed</option>
+        <option>$500-$1000</option>
+        <option>$1000-$1500</option>
+        <option>$1500-$2500</option>
+        <option>$2500+</option>
+        <option>"Price is not an issue"</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="scoreLead()">Score This Lead</button>
+  </div>
+
+  <div class="result" id="resultCard">
+    <div class="score-display">
+      <div class="score-num" id="scoreNum">85</div>
+      <div class="score-label">Lead Quality Score</div>
+      <div class="score-tag" id="scoreTag">HIGH PRIORITY</div>
+    </div>
+
+    <div class="card">
+      <h2>Recommended Action</h2>
+      <div id="insights"></div>
+      <div id="pricing"></div>
+    </div>
+
+    <button class="reset-btn" onclick="reset()">← Score Another Lead</button>
+  </div>
+</div>
+
+<script>
+function v(id){return document.getElementById(id).value.trim();}
+function vn(id){return parseInt(document.getElementById(id).value)||0;}
+
+function scoreLead(){
+  const eventType=v('eventType');
+  const guests=vn('guests');
+  const eventDate=v('eventDate');
+  const leadSource=v('leadSource');
+  const venue=v('venue');
+  const daysOut=vn('daysOut');
+  const budgetMentioned=v('budgetMentioned');
+
+  if(!eventType||!guests||!eventDate){alert('Please fill in at least Event Type, Guest Count, and Event Date');return;}
+
+  let score=50; // baseline
+
+  // Event type (0-20 points)
+  const premiumEvents=['Wedding','Corporate Event','Anniversary'];
+  const goodEvents=['Bachelorette Party','Birthday Party'];
+  if(premiumEvents.includes(eventType))score+=20;
+  else if(goodEvents.includes(eventType))score+=12;
+  else score+=8;
+
+  // Guest count (0-20 points)
+  if(guests>=150)score+=20;
+  else if(guests>=100)score+=15;
+  else if(guests>=50)score+=10;
+  else if(guests>=25)score+=5;
+
+  // Lead source (0-15 points)
+  const hotSources=['Referral','Previous Client','Wedding Planner','Venue'];
+  const warmSources=['Instagram','Facebook'];
+  if(hotSources.includes(leadSource))score+=15;
+  else if(warmSources.includes(leadSource))score+=8;
+  else score+=5;
+
+  // Venue (0-10 points)
+  const premiumVenues=['Country Club','Hotel/Resort'];
+  const goodVenues=['Private Residence','Event Hall'];
+  if(premiumVenues.includes(venue))score+=10;
+  else if(goodVenues.includes(venue))score+=6;
+  else score+=3;
+
+  // Days out (0-10 points)
+  if(daysOut>=60)score+=10; // plenty of time
+  else if(daysOut>=30)score+=7;
+  else if(daysOut>=14)score+=4;
+  else if(daysOut>=7)score+=2;
+
+  // Budget mentioned (0-25 points)
+  if(budgetMentioned.includes('not an issue'))score+=25;
+  else if(budgetMentioned.includes('$2500+'))score+=20;
+  else if(budgetMentioned.includes('$1500-$2500'))score+=15;
+  else if(budgetMentioned.includes('$1000-$1500'))score+=10;
+  else if(budgetMentioned.includes('$500-$1000'))score+=5;
+  else score+=2; // no budget = slightly risky
+
+  score=Math.min(100,Math.max(0,score));
+
+  // Determine priority
+  let tag='Medium Priority';
+  if(score>=80)tag='🔥 HIGH PRIORITY';
+  else if(score>=60)tag='⭐ Good Lead';
+  else if(score>=40)tag='Medium Priority';
+  else tag='Low Priority';
+
+  // Display
+  document.getElementById('scoreNum').textContent=Math.round(score);
+  document.getElementById('scoreTag').textContent=tag;
+
+  // Pricing recommendation
+  let basePrice=500; // minimum
+  if(guests>=150)basePrice=2000;
+  else if(guests>=100)basePrice=1500;
+  else if(guests>=50)basePrice=1000;
+
+  // Adjust for event type
+  if(eventType==='Wedding')basePrice*=1.3;
+  if(eventType==='Corporate Event')basePrice*=1.25;
+
+  // Adjust for venue
+  if(premiumVenues.includes(venue))basePrice*=1.15;
+
+  basePrice=Math.round(basePrice/50)*50; // round to nearest $50
+
+  // Insights
+  let recs=[];
+  if(score>=80)recs.push('🔥 <strong>Follow up IMMEDIATELY.</strong> This is a high-value lead with strong signals.');
+  if(eventType==='Wedding')recs.push('Weddings are premium events — position TOP SHELF package ($1800-$2200 range).');
+  if(eventType==='Corporate Event')recs.push('Corporate clients value professionalism and presentation — highlight bartending expertise and custom cocktails.');
+  if(leadSource==='Referral'||leadSource==='Previous Client')recs.push('Referrals and repeat clients convert at 80%+ — prioritize fast response (under 2 hours).');
+  if(leadSource==='Wedding Planner'||leadSource==='Venue')recs.push('Venue/planner referrals are gold — offer a small kickback (5-10%) to strengthen relationship.');
+  if(guests>=100)recs.push('Large events (100+ guests) qualify for PREMIUM or TOP SHELF packages.');
+  if(daysOut<14)recs.push('⚠️ Short lead time — charge 15-20% rush fee if booking within 2 weeks.');
+  if(budgetMentioned.includes('not an issue'))recs.push('Client said "price is not an issue" — lead with TOP SHELF, upsell premium mixers and bartending service.');
+  if(budgetMentioned.includes('$500-$1000')&&guests>75)recs.push('⚠️ Budget seems low for guest count — may need to set expectations or offer WELL package.');
+  if(score<60&&!budgetMentioned.includes('not an issue'))recs.push('Lower score — qualify budget early in conversation before investing time in custom quote.');
+
+  if(!recs.length)recs.push('Solid lead — respond within 24 hours with pricing and availability.');
+
+  document.getElementById('insights').innerHTML=`<div class="insights"><h3>💡 Follow-Up Strategy</h3><ul>${recs.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+
+  document.getElementById('pricing').innerHTML=`<div class="pricing"><h3>💰 Recommended Quote</h3><div class="price">$${basePrice.toLocaleString()}</div><p style="font-size:13px;color:#666;line-height:1.6">Based on ${guests} guests, ${eventType}, and ${venue}. Include 3 signature mixers (PREMIUM) or 5 custom cocktails (TOP SHELF) for events over 100 guests.</p></div>`;
+
+  document.getElementById('formCard').style.display='none';
+  document.getElementById('resultCard').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function reset(){
+  document.getElementById('formCard').style.display='block';
+  document.getElementById('resultCard').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
